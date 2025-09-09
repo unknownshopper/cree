@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#">INICIO</a></li>
+                <li><a href="#">GALERIA</a></li>
+                <li><a href="#">CONTACTO</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h1>CENTRO DE REHABILITACIÓN Y ENSEÑANZA</h1>
+            <h2>Terapias</h2>
+            <div class="toolbar">
+                <button type="button" class="btn" id="btn-exportar">Exportar JSON</button>
+                <label class="btn btn-secondary" for="input-importar" id="label-importar">Importar JSON</label>
+                <input type="file" id="input-importar" accept="application/json,.json" hidden>
+            </div>
+            <ul class="terapias">
+                <li><a href="#electro">Electro</a></li>
+                <li><a href="#mecano">Mecano</a></li>
+                <li><a href="#hidro">Hidro</a></li>
+            </ul>
+            
+            <div class="grid">
+                <article id="electro" class="card categoria" data-category="Electro">
+                    <header class="card-header">
+                        <h3>Electro</h3>
+                        <button type="button" class="btn btn-secondary btn-clear" data-action="clear" data-category="Electro">Limpiar todos</button>
+                    </header>
+                    <form class="form-horario" data-category="Electro">
+                        <div class="row">
+                            <label>
+                                Fecha
+                                <input type="date" name="fecha" required>
+                            </label>
+                            <label>
+                                Hora
+                                <input type="time" name="hora" required>
+                            </label>
+                            <label>
+                                Duración (min)
+                                <input type="number" name="duracion" min="5" max="240" step="5" value="30" required>
+                            </label>
+                        </div>
+                        <label class="full">
+                            Notas
+                            <input type="text" name="notas" placeholder="Opcional: descripción breve">
+                        </label>
+                        <button class="btn" type="submit">Agregar</button>
+                    </form>
+                    <div class="tabla-wrapper">
+                        <table class="tabla" data-category="Electro">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Duración</th>
+                                    <th>Notas</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article id="mecano" class="card categoria" data-category="Mecano">
+                    <header class="card-header">
+                        <h3>Mecano</h3>
+                        <button type="button" class="btn btn-secondary btn-clear" data-action="clear" data-category="Mecano">Limpiar todos</button>
+                    </header>
+                    <form class="form-horario" data-category="Mecano">
+                        <div class="row">
+                            <label>
+                                Fecha
+                                <input type="date" name="fecha" required>
+                            </label>
+                            <label>
+                                Hora
+                                <input type="time" name="hora" required>
+                            </label>
+                            <label>
+                                Duración (min)
+                                <input type="number" name="duracion" min="5" max="240" step="5" value="30" required>
+                            </label>
+                        </div>
+                        <label class="full">
+                            Notas
+                            <input type="text" name="notas" placeholder="Opcional: descripción breve">
+                        </label>
+                        <button class="btn" type="submit">Agregar</button>
+                    </form>
+                    <div class="tabla-wrapper">
+                        <table class="tabla" data-category="Mecano">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Duración</th>
+                                    <th>Notas</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Acordeón de ejercicios -->
+                    <section class="accordion" data-accordion>
+                        <button class="accordion-toggle" type="button" aria-expanded="false" aria-controls="ejercicios-panel" id="ejercicios-toggle">
+                            Ejercicios
+                            <span class="chevron" aria-hidden="true"></span>
+                        </button>
+                        <div id="ejercicios-panel" class="accordion-panel" hidden>
+                            <ul class="accordion-list">
+                                <li class="accordion-item" data-accordion-item>
+                                    <button class="accordion-item-toggle" type="button" aria-expanded="false" aria-controls="ex1" id="btn-ex1">Puente de glúteo</button>
+                                    <div id="ex1" class="accordion-item-panel" role="region" aria-labelledby="btn-ex1" hidden>
+                                        <p>Acostado boca arriba, rodillas flexionadas, elevar caderas contrayendo glúteos. 3 series de 10-12 repeticiones. Respirar normalmente.</p>
+                                    </div>
+                                </li>
+                                <li class="accordion-item" data-accordion-item>
+                                    <button class="accordion-item-toggle" type="button" aria-expanded="false" aria-controls="ex2" id="btn-ex2">Sentadilla asistida</button>
+                                    <div id="ex2" class="accordion-item-panel" role="region" aria-labelledby="btn-ex2" hidden>
+                                        <p>Con apoyo en una silla o pared, bajar caderas manteniendo espalda neutra. 3x8-10. No exceder dolor.</p>
+                                    </div>
+                                </li>
+                                <li class="accordion-item" data-accordion-item>
+                                    <button class="accordion-item-toggle" type="button" aria-expanded="false" aria-controls="ex3" id="btn-ex3">Elevación de talones</button>
+                                    <div id="ex3" class="accordion-item-panel" role="region" aria-labelledby="btn-ex3" hidden>
+                                        <p>De pie, elevar talones lentamente y descender controlado. 3x12-15. Sostener baranda si es necesario.</p>
+                                    </div>
+                                </li>
+                                <li class="accordion-item" data-accordion-item>
+                                    <button class="accordion-item-toggle" type="button" aria-expanded="false" aria-controls="ex4" id="btn-ex4">Flexión de rodilla en prono</button>
+                                    <div id="ex4" class="accordion-item-panel" role="region" aria-labelledby="btn-ex4" hidden>
+                                        <p>Tumbado boca abajo, flexionar una rodilla llevando el talón hacia glúteo. Alternar. 3x10 por lado.</p>
+                                    </div>
+                                </li>
+                                <li class="accordion-item" data-accordion-item>
+                                    <button class="accordion-item-toggle" type="button" aria-expanded="false" aria-controls="ex5" id="btn-ex5">Abducción de cadera en decúbito lateral</button>
+                                    <div id="ex5" class="accordion-item-panel" role="region" aria-labelledby="btn-ex5" hidden>
+                                        <p>De lado, elevar la pierna superior sin rotar la cadera. 3x12 por lado.</p>
+                                    </div>
+                                </li>
+                                <li class="accordion-item" data-accordion-item>
+                                    <button class="accordion-item-toggle" type="button" aria-expanded="false" aria-controls="ex6" id="btn-ex6">Plancha frontal</button>
+                                    <div id="ex6" class="accordion-item-panel" role="region" aria-labelledby="btn-ex6" hidden>
+                                        <p>Apoyo en antebrazos, mantener alineación cabeza-columna-pelvis. 3x20-30s según tolerancia.</p>
+                                    </div>
+                                </li>
+                                <li class="accordion-item" data-accordion-item>
+                                    <button class="accordion-item-toggle" type="button" aria-expanded="false" aria-controls="ex7" id="btn-ex7">Remo con banda elástica</button>
+                                    <div id="ex7" class="accordion-item-panel" role="region" aria-labelledby="btn-ex7" hidden>
+                                        <p>Sentado, traccionar banda hacia el tronco con escápulas atrás y abajo. 3x12.</p>
+                                    </div>
+                                </li>
+                                <li class="accordion-item" data-accordion-item>
+                                    <button class="accordion-item-toggle" type="button" aria-expanded="false" aria-controls="ex8" id="btn-ex8">Extensión lumbar suave</button>
+                                    <div id="ex8" class="accordion-item-panel" role="region" aria-labelledby="btn-ex8" hidden>
+                                        <p>En prono, apoyar antebrazos (sphinx) o presionar con brazos (cobra suave) sin dolor. 3x10 respiraciones.</p>
+                                    </div>
+                                </li>
+                                <li class="accordion-item" data-accordion-item>
+                                    <button class="accordion-item-toggle" type="button" aria-expanded="false" aria-controls="ex9" id="btn-ex9">Estiramiento isquiotibial</button>
+                                    <div id="ex9" class="accordion-item-panel" role="region" aria-labelledby="btn-ex9" hidden>
+                                        <p>Con banda o en apoyo, mantener 20-30s por lado, 3 repeticiones, sin rebotes.</p>
+                                    </div>
+                                </li>
+                                <li class="accordion-item" data-accordion-item>
+                                    <button class="accordion-item-toggle" type="button" aria-expanded="false" aria-controls="ex10" id="btn-ex10">Movilidad de tobillo</button>
+                                    <div id="ex10" class="accordion-item-panel" role="region" aria-labelledby="btn-ex10" hidden>
+                                        <p>Avanzar la rodilla sobre los dedos del pie manteniendo talón apoyado. 3x10 por lado.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+                </article>
+
+                <article id="hidro" class="card categoria" data-category="Hidro">
+                    <header class="card-header">
+                        <h3>Hidro</h3>
+                        <button type="button" class="btn btn-secondary btn-clear" data-action="clear" data-category="Hidro">Limpiar todos</button>
+                    </header>
+                    <form class="form-horario" data-category="Hidro">
+                        <div class="row">
+                            <label>
+                                Fecha
+                                <input type="date" name="fecha" required>
+                            </label>
+                            <label>
+                                Hora
+                                <input type="time" name="hora" required>
+                            </label>
+                            <label>
+                                Duración (min)
+                                <input type="number" name="duracion" min="5" max="240" step="5" value="30" required>
+                            </label>
+                        </div>
+                        <label class="full">
+                            Notas
+                            <input type="text" name="notas" placeholder="Opcional: descripción breve">
+                        </label>
+                        <button class="btn" type="submit">Agregar</button>
+                    </form>
+                    <div class="tabla-wrapper">
+                        <table class="tabla" data-category="Hidro">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Duración</th>
+                                    <th>Notas</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+            
+        </section>
+    </main>
+    <footer>
+        <p> 2025 CREE. Todos los derechos reservados.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
