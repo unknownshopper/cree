@@ -25,6 +25,31 @@
                 <label class="btn btn-secondary" for="input-importar" id="label-importar">Importar JSON</label>
                 <input type="file" id="input-importar" accept="application/json,.json" hidden>
             </div>
+            <!-- Autenticación: Email / Password -->
+            <section id="auth-box" class="card" aria-label="Autenticación">
+              <header class="card-header">
+                <h3>Autenticación</h3>
+              </header>
+              <div class="card-body">
+                <div id="auth-signed-out">
+                  <div class="row">
+                    <label>
+                      Email
+                      <input type="email" id="auth-email" placeholder="usuario@dominio.com" autocomplete="username">
+                    </label>
+                    <label>
+                      Contraseña
+                      <input type="password" id="auth-password" placeholder="••••••••" autocomplete="current-password">
+                    </label>
+                  </div>
+                  <button class="btn" id="btn-login" type="button">Iniciar sesión</button>
+                </div>
+                <div id="auth-signed-in" hidden>
+                  <p>Conectado como: <strong id="auth-user"></strong></p>
+                  <button class="btn btn-secondary" id="btn-logout" type="button">Cerrar sesión</button>
+                </div>
+              </div>
+            </section>
             <ul class="terapias">
                 <li><a href="#electro">Electro</a></li>
                 <li><a href="#mecano">Mecano</a></li>
@@ -49,7 +74,7 @@
                             </label>
                             <label>
                                 Duración (min)
-                                <input type="number" name="duracion" min="5" max="240" step="5" value="30" required>
+                                <input type="number" name="duracion" min="5" max="240" step="5" value="45" required>
                             </label>
                         </div>
                         <label class="full">
@@ -92,7 +117,7 @@
                             </label>
                             <label>
                                 Duración (min)
-                                <input type="number" name="duracion" min="5" max="240" step="5" value="30" required>
+                                <input type="number" name="duracion" min="5" max="240" step="5" value="45" required>
                             </label>
                         </div>
                         <label class="full">
@@ -207,7 +232,7 @@
                             </label>
                             <label>
                                 Duración (min)
-                                <input type="number" name="duracion" min="5" max="240" step="5" value="30" required>
+                                <input type="number" name="duracion" min="5" max="240" step="5" value="45" required>
                             </label>
                         </div>
                         <label class="full">
@@ -239,6 +264,18 @@
     <footer>
         <p> 2025 CREE. Todos los derechos reservados.</p>
     </footer>
-    <script src="script.js"></script>
+    <script>
+      // Configuración Firebase expuesta en window.FIREBASE_CONFIG
+      // Nota: En apps web, esta config no es secreta. Protege tus datos con Firestore Rules.
+      window.FIREBASE_CONFIG = {
+        apiKey: "AIzaSyCZDb6II32RWnV_oeLNvYpEiZ5Yc_fVxds",
+        authDomain: "cree-c4f40.firebaseapp.com",
+        projectId: "cree-c4f40",
+        storageBucket: "cree-c4f40.firebasestorage.app",
+        messagingSenderId: "360130997317",
+        appId: "1:360130997317:web:857a6b44561ac75e87472c"
+      };
+    </script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>
